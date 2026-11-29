@@ -185,8 +185,6 @@ public class BOTMScoreAPI {
             // rate limit
             Thread.sleep(1000);
 
-            JSONObject json = new JSONObject(response.body());
-
             if (response.statusCode() == 204 || response.statusCode() == 404) {
                 this.playerNames.put(uuid, "<Unbekannter Spieler>");
                 return "<Unbekannter Spieler>";
@@ -196,6 +194,13 @@ public class BOTMScoreAPI {
                 this.lobbyPlugin.getLogger().warning(() -> "UUID to player name timeout for %s".formatted(uuid.toString()));
                 return null;
             }
+
+            if (response.statusCode() != 200) {
+                this.lobbyPlugin.getLogger().warning(() -> "UUID to player name failed with status code %d".formatted(response.statusCode()));
+                return null;
+            }
+
+            JSONObject json = new JSONObject(response.body());
 
             String name = json.getString("name");
             this.playerNames.put(uuid, name);
