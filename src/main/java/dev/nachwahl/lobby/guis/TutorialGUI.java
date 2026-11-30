@@ -35,8 +35,7 @@ public class TutorialGUI {
                     .name(this.lobbyPlugin.getLanguageAPI().getMessage(language, "help.guides.name"))
                     .asGuiItem(event -> {
                         event.getInventory().close();
-                        player.sendMessage(this.lobbyPlugin.getLanguageAPI().getMessage(language, "help.guides.message")
-                                .clickEvent(net.kyori.adventure.text.event.ClickEvent.openUrl("https://discord.com/channels/692825222373703772/781642142174019594")));
+                        player.sendMessage(this.lobbyPlugin.getLanguageAPI().getMessage(language, "help.guides.message"));
                     }));
 
 
@@ -47,6 +46,7 @@ public class TutorialGUI {
 
             GuiItem itemPlots = PaperItemBuilder.from(ItemGenerator.customModelEmpty())
                     .name(this.lobbyPlugin.getLanguageAPI().getMessage(language, "help.plots.name"))
+                    .lore(this.lobbyPlugin.getLanguageAPI().getMessage(language, "help.plots.lore"))
                     .asGuiItem(event -> this.lobbyPlugin.getBungeeConnector().sendToServer(player, this.lobbyPlugin.getConfig().getString("server.Plot"), true));
             this.gui.setItem(FIRST_ROW_PLOTS_APPLY, FIRST_COL_PLOTS, itemPlots);
             this.gui.setItem(FIRST_ROW_PLOTS_APPLY, FIRST_COL_PLOTS + 1, itemPlots);
@@ -58,8 +58,7 @@ public class TutorialGUI {
                     .name(this.lobbyPlugin.getLanguageAPI().getMessage(language, "help.apply.name"))
                     .asGuiItem(event -> {
                         event.getInventory().close();
-                        player.sendMessage(this.lobbyPlugin.getLanguageAPI().getMessage(language, "help.apply.message")
-                                .clickEvent(net.kyori.adventure.text.event.ClickEvent.openUrl("https://buildtheearth.net/teams/de/apply")));
+                        player.sendMessage(this.lobbyPlugin.getLanguageAPI().getMessage(language, "help.apply.message"));
                     });
             this.gui.setItem(FIRST_ROW_PLOTS_APPLY, FIRST_COL_APPLY, itemApply);
             this.gui.setItem(FIRST_ROW_PLOTS_APPLY, FIRST_COL_APPLY + 1, itemApply);

@@ -1,7 +1,6 @@
 package dev.nachwahl.lobby.guis;
 
 import dev.nachwahl.lobby.LobbyPlugin;
-import dev.nachwahl.lobby.language.Language;
 import dev.nachwahl.lobby.utils.GuiUtil;
 import dev.nachwahl.lobby.utils.ItemGenerator;
 import dev.triumphteam.gui.builder.item.PaperItemBuilder;
@@ -9,7 +8,6 @@ import dev.triumphteam.gui.guis.Gui;
 import dev.triumphteam.gui.guis.GuiItem;
 import lombok.Getter;
 import net.kyori.adventure.text.Component;
-import net.kyori.adventure.text.event.ClickEvent;
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
@@ -49,12 +47,7 @@ public class VisitGUI {
                     .name(this.lobbyPlugin.getLanguageAPI().getMessage(language, "map.tpll.name"))
                     .asGuiItem(event -> {
                         event.getInventory().close();
-                        Component component = this.lobbyPlugin.getLanguageAPI().getMessage(language, "map.tpll.message");
-                        if (language == Language.ENGLISH) {
-                            player.sendMessage(component.clickEvent(ClickEvent.openUrl("https://youtu.be/ukQ4ATKlhWU")));
-                        } else {
-                            player.sendMessage(component.clickEvent(ClickEvent.openUrl("https://youtu.be/T2NMEBdUAvs")));
-                        }
+                        player.sendMessage(this.lobbyPlugin.getLanguageAPI().getMessage(language, "map.tpll.message"));
                     });
             this.gui.setItem(FIRST_ROW_TPLL_WARPS, FIRST_COL_TPLL, itemTpll);
             this.gui.setItem(FIRST_ROW_TPLL_WARPS, FIRST_COL_TPLL + 1, itemTpll);
@@ -64,6 +57,7 @@ public class VisitGUI {
 
             GuiItem itemWarps = PaperItemBuilder.from(ItemGenerator.customModelEmpty())
                     .name(this.lobbyPlugin.getLanguageAPI().getMessage(language, "navigator.warps.name"))
+                    .lore(this.lobbyPlugin.getLanguageAPI().getMessage(language, "navigator.warps.lore"))
                     .asGuiItem(event -> {
                         player.performCommand("nwarp");
                         event.getInventory().close();

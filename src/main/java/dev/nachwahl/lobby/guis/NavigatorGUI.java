@@ -48,6 +48,7 @@ public class NavigatorGUI {
 
             GuiItem itemPlots = PaperItemBuilder.from(ItemGenerator.customModelEmpty())
                     .name(this.lobbyPlugin.getLanguageAPI().getMessage(language, "navigator.plots.name"))
+                    .lore(this.lobbyPlugin.getLanguageAPI().getMessage(language, "navigator.plots.lore"))
                     .asGuiItem(event -> {
                         this.lobbyPlugin.getBungeeConnector().sendToServer(player, this.lobbyPlugin.getConfig().getString("server.Plot"), true);
                     });
@@ -59,6 +60,7 @@ public class NavigatorGUI {
 
             GuiItem itemWarps = PaperItemBuilder.from(ItemGenerator.customModelEmpty())
                     .name(this.lobbyPlugin.getLanguageAPI().getMessage(language, "navigator.warps.name"))
+                    .lore(this.lobbyPlugin.getLanguageAPI().getMessage(language, "navigator.warps.lore"))
                     .asGuiItem(event -> {
                         player.performCommand("nwarp");
                         event.getInventory().close();
